@@ -1,0 +1,26 @@
+name: Aggiorna classifiche
+on:
+  schedule:
+    - cron: "0 6,21 * * *"
+  workflow_dispatch:
+  push:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.32.3 beautifulsoup4==4.12.3
+      - run: python aggiorna.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serie C Promozione rugby 2026/27: classifiche</title>
+<meta name="claude:search" content="Classifiche e risultati della Serie C Promozione di rugby 2026/27 nei tre gironi del Triveneto. Si sceglie il girone e si vedono classifica e partite dell’ultima giornata inserita.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ed;--card:#fff;--ink:#10261c;--mute:#53675c;--line:#d5ded6;--pitch:#14573a;--gold:#f2c230;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1912;--card:#13241b;--ink:#e8f1ea;--mute:#9bb2a4;--line:#284034;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1912;--card:#13241b;--ink:#e8f1ea;--mute:#9bb2a4;--line:#284034;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+header{background:var(--pitch) repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),#ffffff40 calc(25% - 2px) 25%);color:#fff;padding:32px 16px}
+.w{max-width:760px;margin:auto}
+h1,h2,nav button,.pt{font-family:'Barlow Condensed',Impact,sans-serif}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);line-height:1;margin:0 0 8px}
+header p{margin:0}
+main{padding:16px}
+nav{display:flex;gap:8px;margin-bottom:8px}
+nav button{flex:1;font-size:1.25rem;font-weight:700;padding:10px;border:2px solid var(--pitch);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--pitch);color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h2{font-size:1.6rem;margin:24px 0 8px}
+.t{overflow-x:auto;background:var(--card);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:.85rem}
+th:nth-child(2),td:nth-child(2){text-align:left}
+tr:first-child td:first-child{box-shadow:inset 5px 0 var(--gold)}
+.pt{font-size:1.35rem;font-weight:700}
+.m{background:var(--card);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+.r{display:flex;justify-content:space-between;gap:12px}
+.r b{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem}
+small,footer{color:var(--mute)}
+footer{font-size:.9rem;margin-top:24px}
+a{color:inherit}
+@media(max-width:560px){.x{display:none}table{font-size:.9rem}th,td{padding:8px 4px}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Serie C Promozione</h1><p>Rugby 2026/27. Dati aggiornati al 6 dicembre 2026, dopo la 5ª giornata di andata.</p></div></header>
+<main class="w">
+<nav aria-label="Scegli il girone"></nav>
+<h2>Classifica</h2>
+<div class="t"><table><thead><tr><th>#</th><th>Squadra</th><th title="Giocate">G</th><th title="Vinte">V</th><th title="Pareggiate">N</th><th title="Perse">P</th><th class="x" title="Punti fatti">PF</th><th class="x" title="Punti subiti">PS</th><th title="Differenza punti">+/−</th><th class="x">Bonus</th><th>Punti</th></tr></thead><tbody></tbody></table></div>
+<h2>Risultati del 6 dicembre</h2>
+<div id="res"></div>
+<footer>Fonte: <a href="https://www.crvenetorugby.it/crv/2026/12/06/domenica-di-rugby-nel-triveneto-serie-c-promozione-e-rugby-giovanile-i-risultati-del-weekend/" target="_blank" rel="noopener">F.I.R. Comitato Regionale Veneto</a>. Risultati e classifiche in attesa di omologazione del Giudice Sportivo. Pagina non ufficiale, senza aggiornamento automatico.</footer>
+</main>
+<script>
+// squadra: [nome,G,V,N,P,PF,PS,bonus,punti]
+const gironi=[
+{s:[["Rugby Altovicentino",5,4,0,1,217,54,6,22],["Rugby Conegliano",5,4,0,1,216,96,5,21],["Scaligera Rugby Verona",5,4,0,1,156,44,3,19],["Villorba Rugby",5,3,0,2,130,94,3,15],["Checco Camposampiero",5,3,0,2,133,107,2,14],["West Verona Rugby Union",5,2,0,3,104,150,2,10],["San Marco Venezia Mestre",5,0,0,5,71,215,2,2],["Rugby Bassano 1976",5,0,0,5,24,291,0,0]],
+r:[["Rugby Bassano 1976",0,"Scaligera Rugby Verona",59,"0-11"],["Checco Camposampiero",37,"West Verona Rugby Union",27,"4-4"],["Rugby Conegliano",67,"San Marco Venezia Mestre",34,"11-6"],["Villorba Rugby",11,"Rugby Altovicentino",38,"1-5"]]},
+{s:[["Rugby Belluno",5,5,0,0,173,100,4,24],["Patavium Rugby Union",4,3,0,1,134,49,4,16],["Rugby Monselice",4,2,0,2,103,94,5,13],["Rugby Alpago",5,2,0,3,95,118,2,10],["Silea Rugby 1981",4,1,0,3,97,89,4,8],["Venezia Rugby",4,2,0,2,73,141,0,8],["Arieti Rugby Este",4,0,0,4,44,128,1,1]],
+r:[["Venezia Rugby",15,"Rugby Belluno",45,"3-7"],["Rugby Monselice",28,"Arieti Rugby Este",27,"4-2"],["Silea Rugby 1981",24,"Rugby Alpago",34,"4-4"]],o:"Riposa: Patavium Rugby Union."},
+{s:[["Rugby Club Pasian di Prato",5,4,0,1,179,91,4,20],["Venjulia Rugby Trieste",4,3,0,1,100,76,1,13],["Pordenone Rugby",3,2,0,1,90,54,3,11],["Grifoni Rugby Club",3,2,0,1,61,32,2,10],["Rugby Casale",4,2,0,2,83,92,0,8],["Rugby San Donà 1959",4,1,0,3,91,111,3,7],["Rugby Dosson di Casier",5,0,0,5,63,211,1,1]],
+r:[["Rugby San Donà 1959",31,"Rugby Club Pasian di Prato",38,"4-6"],["Rugby Dosson di Casier",22,"Rugby Casale",24,"3-3"]],o:"Rinviata: Pordenone Rugby contro Grifoni Rugby Club. Riposa: Venjulia Rugby Trieste."}];
+const nav=document.querySelector('nav');
+function show(){
+ const i=Math.max(0,['girone-1','girone-2','girone-3'].indexOf(location.hash.slice(1))),g=gironi[i];
+ [...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ document.querySelector('tbody').innerHTML=g.s.map(([n,G,V,N,P,F,S,B,T],k)=>`<tr><td>${k+1}</td><td>${n}</td><td>${G}</td><td>${V}</td><td>${N}</td><td>${P}</td><td class="x">${F}</td><td class="x">${S}</td><td>${F>S?'+':''}${F-S}</td><td class="x">${B}</td><td class="pt">${T}</td></tr>`).join('');
+ document.getElementById('res').innerHTML=g.r.map(([a,x,b,y,m])=>`<div class="m"><div class="r"><span>${a}</span><b>${x}</b></div><div class="r"><span>${b}</span><b>${y}</b></div><small>Mete ${m}</small></div>`).join('')+(g.o?`<p>${g.o}</p>`:'');
+}
+gironi.forEach((_,i)=>{const b=document.createElement('button');b.textContent='Girone '+(i+1);b.onclick=()=>{location.hash='girone-'+(i+1);show()};nav.append(b)});
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
